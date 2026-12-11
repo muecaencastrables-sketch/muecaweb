@@ -818,6 +818,7 @@
             svgContent += `<text x="${xTV + (wTV/2)}" y="${yTele - 1.5}" font-size="3.5" font-weight="bold" fill="#242423" text-anchor="middle" pointer-events="none">TELEVISOR ${placaTV.tvPulgadas}"</text>`;
         }
 
+        let altoDibujadoCm = 0;
         for (let c = 0; c < cantCostillas; c++) {
             let xCostillaEje = xEjeCostilla0 + (c * SPACING_X);
             let nivelMasBajoOcupado = nivelMasBajoDeCostilla(c);
@@ -825,6 +826,7 @@
             let yInicioCostilla = yEjeNivel1 - OVERHANG_COSTILLA;
             let yFinEje = yEjeNivel1 + ((nivelMasBajoOcupado - 1) * SPACING_Y);
             let largoCostilla = (yFinEje + OVERHANG_COSTILLA) - yInicioCostilla;
+            if (largoCostilla > altoDibujadoCm) altoDibujadoCm = largoCostilla;
 
             svgContent += `<rect x="${xCostillaEje - (WOOD_THICK / 2)}" y="${yInicioCostilla}" width="${WOOD_THICK}" height="${largoCostilla}" rx="0.4" fill="var(--madera-activa)" stroke="var(--madera-dark-activa)" stroke-width="0.3"/>`;
         }
@@ -877,6 +879,30 @@
                 t++;
             }
         }
+
+
+        // ---- COTAS TOTALES (ancho y alto del conjunto) ----
+        const hayPiezasDibujadas = Object.keys(celdasActivas).length > 0 || !!placaTV;
+        const altoCota = hayPiezasDibujadas ? altoDibujadoCm : altoTotalCm;   // sin piezas: medida total elegida
+        const cotaColor = '#525252', cotaFont = 4;
+        const xIni = marginX, xFin = marginX + anchoTotalCm;
+        const yTop = marginY, yBot = marginY + altoCota;
+
+        // Ancho: debajo del dibujo
+        const yCotaW = yBot + 12;
+        svgContent += `<g pointer-events="none" stroke="${cotaColor}" stroke-width="0.35" fill="none">
+            <path d="M${xIni} ${yBot + 2} V${yCotaW + 2} M${xFin} ${yBot + 2} V${yCotaW + 2}" stroke-width="0.25" />
+            <path d="M${xIni} ${yCotaW} H${xFin} M${xIni} ${yCotaW - 2} V${yCotaW + 2} M${xFin} ${yCotaW - 2} V${yCotaW + 2}" />
+            <text x="${(xIni + xFin) / 2}" y="${yCotaW + 6}" font-size="${cotaFont}" font-weight="bold" fill="${cotaColor}" stroke="none" text-anchor="middle">${fmtCm(anchoTotalCm)} cm</text>
+        </g>`;
+
+        // Alto: a la derecha del dibujo
+        const xCotaH = xFin + 12;
+        svgContent += `<g pointer-events="none" stroke="${cotaColor}" stroke-width="0.35" fill="none">
+            <path d="M${xFin + 2} ${yTop} H${xCotaH + 2} M${xFin + 2} ${yBot} H${xCotaH + 2}" stroke-width="0.25" />
+            <path d="M${xCotaH} ${yTop} V${yBot} M${xCotaH - 2} ${yTop} H${xCotaH + 2} M${xCotaH - 2} ${yBot} H${xCotaH + 2}" />
+            <text transform="translate(${xCotaH + 6} ${(yTop + yBot) / 2}) rotate(-90)" font-size="${cotaFont}" font-weight="bold" fill="${cotaColor}" stroke="none" text-anchor="middle">${fmtCm(altoCota)} cm</text>
+        </g>`;
 
         svgContent += `</svg>`;
         $('tablero-biblioteca').innerHTML = svgContent;
