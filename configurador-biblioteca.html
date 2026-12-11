@@ -7,7 +7,187 @@
     <meta name="description" content="Diseñá tu biblioteca de encastre a medida: elegí las medidas, dibujá estantes, escritorio o soporte de TV, el color y el envío.">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;800&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
-    <script src="precios.js"></script>
+    <script>
+    /* =====================================================================
+       PRECIOS (módulo incluido en esta misma página: no depende de otros archivos)
+       Fuente principal: precios.csv (exportado de tu Google Sheet).
+       Respaldo: copia de la lista al 11/12/2026, por si el CSV no se encuentra.
+       ===================================================================== */
+    (function (global) {
+      'use strict';
+      var CSV_CANDIDATOS = ['precios.csv', 'Catalogo de precios - Sheet1.csv', 'Catalogo_de_precios_-_Sheet1.csv'];
+      var RESPALDO = [
+      'Catalogo|Hanger|Chico|Guatambu|127000',
+      'Catalogo|Hanger|Chico|Nogalina|145000',
+      'Catalogo|Hanger|Chico|Negro|124000',
+      'Catalogo|Hanger|Grande|Guatambu|143000',
+      'Catalogo|Hanger|Grande|Nogalina|163500',
+      'Catalogo|Hanger|Grande|Negro|139500',
+      'Catalogo|Mesita|Oval|Guatambu|177000',
+      'Catalogo|Mesita|Oval|Nogalina|202000',
+      'Catalogo|Mesita|Oval|Negro|172000',
+      'Catalogo|Mesita|Estadio|Guatambu|177000',
+      'Catalogo|Mesita|Estadio|Nogalina|202000',
+      'Catalogo|Mesita|Estadio|Negro|172000',
+      'Catalogo|Repisa||Guatambu|265000',
+      'Catalogo|Repisa||Nogalina|306000',
+      'Catalogo|Repisa||Negro|259000',
+      'Bibliotecas|Percha|Simple|Guatambu|17000',
+      'Bibliotecas|Percha|Simple|Nogalina|20000',
+      'Bibliotecas|Percha|Simple|Negro|17000',
+      'Bibliotecas|Percha|Doble|Guatambu|31600',
+      'Bibliotecas|Percha|Doble|Nogalina|37500',
+      'Bibliotecas|Percha|Doble|Negro|31600',
+      'Bibliotecas|Percha|Triple|Guatambu|46600',
+      'Bibliotecas|Percha|Triple|Nogalina|55300',
+      'Bibliotecas|Percha|Triple|Negro|46600',
+      'Bibliotecas|Percha|Cuadruple|Guatambu|62000',
+      'Bibliotecas|Percha|Cuadruple|Nogalina|73500',
+      'Bibliotecas|Percha|Cuadruple|Negro|62000',
+      'Bibliotecas|Costilla|Simple|Guatambu|11000',
+      'Bibliotecas|Costilla|Simple|Nogalina|12600',
+      'Bibliotecas|Costilla|Simple|Negro|10700',
+      'Bibliotecas|Costilla|Doble|Guatambu|20200',
+      'Bibliotecas|Costilla|Doble|Nogalina|23200',
+      'Bibliotecas|Costilla|Doble|Negro|19600',
+      'Bibliotecas|Costilla|Triple|Guatambu|29700',
+      'Bibliotecas|Costilla|Triple|Nogalina|34300',
+      'Bibliotecas|Costilla|Triple|Negro|29000',
+      'Bibliotecas|Costilla|Cuadruple|Guatambu|38400',
+      'Bibliotecas|Costilla|Cuadruple|Nogalina|44200',
+      'Bibliotecas|Costilla|Cuadruple|Negro|37400',
+      'Bibliotecas|Costilla|Quintuple|Guatambu|48500',
+      'Bibliotecas|Costilla|Quintuple|Nogalina|55900',
+      'Bibliotecas|Costilla|Quintuple|Negro|47200',
+      'Bibliotecas|Costilla Esc|Simple|Guatambu|11550',
+      'Bibliotecas|Costilla Esc|Simple|Nogalina|13230',
+      'Bibliotecas|Costilla Esc|Simple|Negro|11235',
+      'Bibliotecas|Costilla Esc|Doble|Guatambu|21210',
+      'Bibliotecas|Costilla Esc|Doble|Nogalina|24360',
+      'Bibliotecas|Costilla Esc|Doble|Negro|20580',
+      'Bibliotecas|Costilla Esc|Triple|Guatambu|31185',
+      'Bibliotecas|Costilla Esc|Triple|Nogalina|36015',
+      'Bibliotecas|Costilla Esc|Triple|Negro|30450',
+      'Bibliotecas|Costilla Esc|Cuadruple|Guatambu|40320',
+      'Bibliotecas|Costilla Esc|Cuadruple|Nogalina|46410',
+      'Bibliotecas|Costilla Esc|Cuadruple|Negro|39270',
+      'Bibliotecas|Costilla Esc|Quintuple|Guatambu|50925',
+      'Bibliotecas|Costilla Esc|Quintuple|Nogalina|58695',
+      'Bibliotecas|Costilla Esc|Quintuple|Negro|49560',
+      'Bibliotecas|Placa TV||Guatambu|54100',
+      'Bibliotecas|Placa TV||Nogalina|62700',
+      'Bibliotecas|Placa TV||Negro|52600',
+      'Bibliotecas|Estante|Simple|Guatambu|41800',
+      'Bibliotecas|Estante|Simple|Nogalina|48400',
+      'Bibliotecas|Estante|Simple|Negro|40700',
+      'Bibliotecas|Estante|Doble|Guatambu|80000',
+      'Bibliotecas|Estante|Doble|Nogalina|92700',
+      'Bibliotecas|Estante|Doble|Negro|77800',
+      'Bibliotecas|Estante|Triple|Guatambu|116000',
+      'Bibliotecas|Estante|Triple|Nogalina|134400',
+      'Bibliotecas|Estante|Triple|Negro|112800',
+      'Bibliotecas|Estante|Cuadruple|Guatambu|152000',
+      'Bibliotecas|Estante|Cuadruple|Nogalina|176100',
+      'Bibliotecas|Estante|Cuadruple|Negro|147800',
+      'Bibliotecas|Estante Esc|Simple|Guatambu|81092',
+      'Bibliotecas|Estante Esc|Simple|Nogalina|93896',
+      'Bibliotecas|Estante Esc|Simple|Negro|78958',
+      'Bibliotecas|Estante Esc|Doble|Guatambu|155200',
+      'Bibliotecas|Estante Esc|Doble|Nogalina|179838',
+      'Bibliotecas|Estante Esc|Doble|Negro|150932',
+      'Bibliotecas|Estante Esc|Triple|Guatambu|225040',
+      'Bibliotecas|Estante Esc|Triple|Nogalina|260736',
+      'Bibliotecas|Estante Esc|Triple|Negro|218832',
+      'Bibliotecas|Estante Esc|Cuadruple|Guatambu|294880',
+      'Bibliotecas|Estante Esc|Cuadruple|Nogalina|341634',
+      'Bibliotecas|Estante Esc|Cuadruple|Negro|286732'
+      ];
+
+      function norm(s) {
+        return String(s == null ? '' : s).normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+          .toLowerCase().replace(/\s+/g, ' ').trim();
+      }
+      // Parser CSV real: respeta comillas, así "$127,000.00" queda en una sola celda.
+      function parseCSV(text) {
+        var rows = [], row = [], cell = '', q = false;
+        text = text.replace(/^\uFEFF/, '');
+        for (var i = 0; i < text.length; i++) {
+          var c = text[i];
+          if (q) {
+            if (c === '"' && text[i + 1] === '"') { cell += '"'; i++; }
+            else if (c === '"') q = false;
+            else cell += c;
+          } else if (c === '"') q = true;
+          else if (c === ',') { row.push(cell); cell = ''; }
+          else if (c === '\n' || c === '\r') {
+            if (c === '\r' && text[i + 1] === '\n') i++;
+            row.push(cell); cell = '';
+            if (row.some(function (x) { return x.trim() !== ''; })) rows.push(row);
+            row = [];
+          } else cell += c;
+        }
+        row.push(cell);
+        if (row.some(function (x) { return x.trim() !== ''; })) rows.push(row);
+        return rows;
+      }
+      // "$127,000.00" -> 127000   |   "" -> 0
+      function parsePrecio(raw) {
+        var n = parseFloat(String(raw || '').replace(/[^0-9.\-]/g, ''));
+        return isNaN(n) || n < 0 ? 0 : n;
+      }
+      // Terminación de la página -> color que existe en el CSV
+      function colorCsv(t) {
+        t = norm(t);
+        if (t.indexOf('nogal') !== -1) return 'nogalina';
+        if (t.indexOf('negro') !== -1) return 'negro';
+        return 'guatambu';
+      }
+      function clave(g, m, s, c) { return [norm(g), norm(m), norm(s), norm(c)].join('|'); }
+
+      var tabla = null, origen = null;
+
+      function desdeCSV(texto) {
+        var filas = parseCSV(texto);
+        var head = (filas.shift() || []).map(norm);
+        var ix = function (n) { return head.indexOf(n); };
+        var iG = ix('producto'), iM = ix('modelo'), iS = ix('submodelo'), iC = ix('color'), iP = ix('precio');
+        if ([iG, iM, iC, iP].indexOf(-1) !== -1) throw new Error('El archivo no tiene las columnas esperadas');
+        var t = {};
+        filas.forEach(function (f) { t[clave(f[iG], f[iM], iS === -1 ? '' : f[iS], f[iC])] = parsePrecio(f[iP]); });
+        return t;
+      }
+      function desdeRespaldo() {
+        var t = {};
+        RESPALDO.forEach(function (l) { var p = l.split('|'); t[clave(p[0], p[1], p[2], p[3])] = parseFloat(p[4]); });
+        return t;
+      }
+      function intentar(i) {
+        if (i >= CSV_CANDIDATOS.length) return Promise.reject(new Error('No se encontró el CSV de precios'));
+        return fetch(encodeURI(CSV_CANDIDATOS[i]), { cache: 'no-cache' })
+          .then(function (res) { if (!res.ok) throw new Error('HTTP ' + res.status); return res.text(); })
+          .then(desdeCSV)
+          .catch(function () { return intentar(i + 1); });
+      }
+      function cargar() {
+        return intentar(0).then(function (t) { tabla = t; origen = 'csv'; return t; })
+          .catch(function () {
+            tabla = desdeRespaldo(); origen = 'respaldo';
+            console.warn('mueca: no se pudo cargar precios.csv; se usan los precios de respaldo incluidos en la página.');
+            return tabla;
+          });
+      }
+      function precio(g, m, s, terminacion) { return tabla ? (tabla[clave(g, m, s, colorCsv(terminacion))] || 0) : 0; }
+      var fmtMoneda = new Intl.NumberFormat('es-AR', { style: 'currency', currency: 'ARS', maximumFractionDigits: 0 });
+      function moneda(n) { return fmtMoneda.format(n); }
+      function formatear(n) { return n > 0 ? moneda(n) : 'Consultar cotización'; }
+
+      global.MuecaPrecios = {
+        cargar: cargar, precio: precio, moneda: moneda, formatear: formatear,
+        listo: function () { return !!tabla; }, origen: function () { return origen; },
+        parseCSV: parseCSV, parsePrecio: parsePrecio, colorCsv: colorCsv, norm: norm
+      };
+    })(window);
+    </script>
     <style>
         :root {
             --blanco: #ffffff;
@@ -116,6 +296,17 @@
         .summary-highlight-price { margin-top: 2px; padding-top: 10px; border-top: 1px dashed var(--vison-oscuro); font-size: 20px; font-weight: 800; letter-spacing: -0.5px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
         .summary-highlight-price span { font-size: 10px; font-weight: 700; color: var(--vison-oscuro); text-transform: uppercase; letter-spacing: 0; }
         .summary-note { font-size: 11px; color: var(--vison-oscuro); }
+        .resumen-titulo { font-size: 14px; font-weight: 800; text-transform: uppercase; letter-spacing: -0.2px; }
+        .piezas-titulo { font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--vison-oscuro); margin-bottom: -4px; }
+        .piezas { display: flex; flex-direction: column; border-top: 1px solid var(--vison-suave); }
+        .pieza-row { display: grid; grid-template-columns: 1fr auto auto; gap: 12px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--vison-suave); font-size: 12px; }
+        .pieza-info { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+        .pieza-nombre { font-weight: 700; color: var(--negro-mueca); }
+        .pieza-det { font-size: 11px; color: var(--texto-suave); }
+        .pieza-qty { font-weight: 600; color: var(--texto-suave); text-align: right; white-space: nowrap; }
+        .pieza-sub { font-weight: 700; text-align: right; white-space: nowrap; min-width: 74px; }
+        .pieza-sub.sin-precio { color: var(--vison-oscuro); font-weight: 600; }
+        .aviso-dev { font-size: 11px; font-weight: 600; color: #8a5a00; background: #fff3d6; border: 1px solid var(--amarillo-mueca); border-radius: 4px; padding: 6px 8px; }
 
         /* ---------- FORMULARIO ---------- */
         .contact-form { display: flex; flex-direction: column; gap: 10px; }
@@ -178,7 +369,7 @@
     <header class="topbar">
         <a class="back-link" href="https://www.mueca.mitiendanube.com">← Volver a la tienda</a>
         <a class="logo-link" href="https://www.mueca.mitiendanube.com" aria-label="mueca — ir a la tienda">
-            <img src="dibujo.png" alt="mueca">
+            <img src="Dibujo.png" alt="mueca">
         </a>
     </header>
 
@@ -697,93 +888,131 @@
        ===================================================================== */
     const TAM = ['', 'simple', 'doble', 'triple', 'cuadruple', 'quintuple'];
     const TAM_LABEL = { simple: 'simple', doble: 'doble', triple: 'triple', cuadruple: 'cuádruple', quintuple: 'quíntuple' };
+    const CORTE_ESTANTE = { simple: 65, doble: 122, triple: 179, cuadruple: 236 };
 
-    function calcularDespieceEstructural() {
-        let conteoEstantes = { simple: 0, doble: 0, triple: 0, cuadruple: 0 };
-        let conteoEscritorios = { simple: 0, doble: 0, triple: 0, cuadruple: 0 };
+    // Nombres que ve el cliente en el resumen y en el mail.
+    // A la izquierda va el nombre EXACTO de la columna "Modelo" del CSV; a la derecha, cómo querés llamarlo.
+    const NOMBRES_PIEZAS = {
+        'Percha':       'Percha de soporte',
+        'Costilla':     'Costilla',
+        'Costilla Esc': 'Costilla con calado para escritorio',
+        'Estante':      'Estante',
+        'Estante Esc':  'Escritorio',
+        'Placa TV':     'Placa soporte TV'
+    };
+
+    const ES_DESARROLLO = ['', 'localhost', '127.0.0.1'].indexOf(location.hostname) !== -1;
+    const money = n => MuecaPrecios.moneda(n);
+
+    // Lista de piezas que componen el diseño actual, con cantidad y precio unitario del CSV
+    function armarPiezas() {
         const tramosAncho = cantCostillas - 1;
+        const conteoEstantes = { simple: 0, doble: 0, triple: 0, cuadruple: 0 };
+        const conteoEscritorios = { simple: 0, doble: 0, triple: 0, cuadruple: 0 };
 
         // Costillas: cada una según si toca un escritorio y hasta qué nivel llega
-        let costillasAfectadasEscritorio = new Set();
+        const costillasAfectadasEscritorio = new Set();
         for (let key in celdasActivas) {
             if (celdasActivas[key] === 'escritorio') {
-                let tr = parseInt(key.split('-')[1]);
+                const tr = parseInt(key.split('-')[1]);
                 costillasAfectadasEscritorio.add(tr); costillasAfectadasEscritorio.add(tr + 1);
             }
         }
-        let costillas = { normal: {}, escritorio: {} };
-        let costillasNormales = 0, costillasEscritorio = 0;
+        const costillas = { normal: {}, escritorio: {} };
         for (let c = 0; c < cantCostillas; c++) {
             const tipo = costillasAfectadasEscritorio.has(c) ? 'escritorio' : 'normal';
             const tam = TAM[Math.min(5, Math.max(1, nivelMasBajoDeCostilla(c) - 1))];
             costillas[tipo][tam] = (costillas[tipo][tam] || 0) + 1;
-            if (tipo === 'escritorio') costillasEscritorio++; else costillasNormales++;
         }
 
         for (let n = 1; n <= cantNiveles; n++) {
             let t = 0;
             while (t < tramosAncho) {
                 if (celdasActivas[`${n}-${t}`]) {
-                    let tipoAcc = celdasActivas[`${n}-${t}`];
+                    const tipoAcc = celdasActivas[`${n}-${t}`];
                     let longitud = 1;
                     while (t + 1 < tramosAncho && celdasActivas[`${n}-${(t + 1)}`] === tipoAcc) { longitud++; t++; }
-                    let tamañoNombre = TAM[Math.min(longitud, 4)];
-                    if (tipoAcc === 'escritorio') conteoEscritorios[tamañoNombre]++;
-                    else conteoEstantes[tamañoNombre]++;
+                    const tam = TAM[Math.min(longitud, 4)];
+                    if (tipoAcc === 'escritorio') conteoEscritorios[tam]++; else conteoEstantes[tam]++;
                 }
                 t++;
             }
         }
 
-        let anchoTotalCm = (tramosAncho * SPACING_X) + (OVERHANG_ESTANTE * 2);
-        let submodeloPercha = TAM[Math.min(tramosAncho, 4)];
+        const anchoTotalCm = (tramosAncho * SPACING_X) + (OVERHANG_ESTANTE * 2);
+        const piezas = [];
+        const agregar = (modelo, tam, qty, nombre, detalle) => {
+            if (!qty) return;
+            const unit = MuecaPrecios.precio('Bibliotecas', modelo, tam, terminacionBiblioteca);
+            piezas.push({ nombre, detalle, qty, unit, subtotal: unit * qty });
+        };
 
-        // ---- PRECIOS (columnas Producto="Bibliotecas" / Modelo / SubModelo / Color del CSV) ----
-        const G = 'Bibliotecas', C = terminacionBiblioteca, P = MuecaPrecios.precio;
-        let precioTotalCalculado = P(G, 'Percha', submodeloPercha, C);
-        for (let tam in costillas.normal)     precioTotalCalculado += P(G, 'Costilla', tam, C) * costillas.normal[tam];
-        for (let tam in costillas.escritorio) precioTotalCalculado += P(G, 'Costilla Esc', tam, C) * costillas.escritorio[tam];
-        ['simple', 'doble', 'triple', 'cuadruple'].forEach(function (t) {
-            precioTotalCalculado += P(G, 'Estante', t, C) * conteoEstantes[t];
-            precioTotalCalculado += P(G, 'Estante Esc', t, C) * conteoEscritorios[t];
+        const tamPercha = TAM[Math.min(tramosAncho, 4)];
+        agregar('Percha', tamPercha, 1, `${NOMBRES_PIEZAS['Percha']} ${TAM_LABEL[tamPercha]}`, `${fmtCm(anchoTotalCm)} cm de largo`);
+        TAM.slice(1).forEach((tam, i) => {
+            const mod = `${i + 1} ${i === 0 ? 'módulo' : 'módulos'} de alto`;
+            agregar('Costilla', tam, costillas.normal[tam], `${NOMBRES_PIEZAS['Costilla']} de ${mod}`, 'Lateral vertical');
         });
-        if (placaTV) precioTotalCalculado += P(G, 'Placa TV', '', C);
+        TAM.slice(1).forEach((tam, i) => {
+            const mod = `${i + 1} ${i === 0 ? 'módulo' : 'módulos'} de alto`;
+            agregar('Costilla Esc', tam, costillas.escritorio[tam], `${NOMBRES_PIEZAS['Costilla Esc']}, ${mod}`, 'Lateral vertical con calado');
+        });
+        ['simple', 'doble', 'triple', 'cuadruple'].forEach(t =>
+            agregar('Estante', t, conteoEstantes[t], `${NOMBRES_PIEZAS['Estante']} ${TAM_LABEL[t]}`, `${CORTE_ESTANTE[t]} cm de largo`));
+        ['simple', 'doble', 'triple', 'cuadruple'].forEach(t =>
+            agregar('Estante Esc', t, conteoEscritorios[t], `${NOMBRES_PIEZAS['Estante Esc']} ${TAM_LABEL[t]}`, `${CORTE_ESTANTE[t]} cm de largo, tablero profundo`));
+        if (placaTV) agregar('Placa TV', '', 1, NOMBRES_PIEZAS['Placa TV'], `Para TV de ${placaTV.tvPulgadas}"`);
+        return piezas;
+    }
 
-        // ---- DESGLOSE ----
-        let desglose = `• PERCHA DE SOPORTE: 1 Unidad (${fmtCm(anchoTotalCm)} cm)\n• COSTILLAS:`;
-        for (let tam in costillas.normal)     desglose += `\n   - Costillas Estándar (alto ${TAM_LABEL[tam]}): ${costillas.normal[tam]}`;
-        for (let tam in costillas.escritorio) desglose += `\n   - Costillas con Calado para Escritorio (alto ${TAM_LABEL[tam]}): ${costillas.escritorio[tam]}`;
-        desglose += `\n• ESTANTES Y COMPONENTES:`;
-        if (conteoEstantes.simple > 0)    desglose += `\n   - Estantes Simples (65cm de corte): ${conteoEstantes.simple}`;
-        if (conteoEstantes.doble > 0)     desglose += `\n   - Estantes Dobles (122cm de corte): ${conteoEstantes.doble}`;
-        if (conteoEstantes.triple > 0)    desglose += `\n   - Estantes Triples (179cm de corte): ${conteoEstantes.triple}`;
-        if (conteoEstantes.cuadruple > 0) desglose += `\n   - Estantes Cuádruples (236cm de corte): ${conteoEstantes.cuadruple}`;
-        let totalEscritorios = conteoEscritorios.simple + conteoEscritorios.doble + conteoEscritorios.triple + conteoEscritorios.cuadruple;
-        if (totalEscritorios > 0) desglose += `\n   - Placa/Estante Escritorio Profundo: ${totalEscritorios}`;
-        if (placaTV) desglose += `\n   - Placa Soporte TV Encastrable (para TV de ${placaTV.tvPulgadas}"): 1 Módulo`;
+    function calcularDespieceEstructural() {
+        const piezas = armarPiezas();
+        const listo = MuecaPrecios.listo();
+        const subtotalPiezas = piezas.reduce((a, p) => a + p.subtotal, 0);
+        const hayPendientes = piezas.some(p => p.unit <= 0);
 
-        // ---- ENVÍO Y TOTAL ----
         const env = envioSeleccionado ? ENVIOS[envioSeleccionado] : null;
-        const envioCotizado = env && env.costo > 0;
-        let total = precioTotalCalculado + (envioCotizado ? env.costo : 0);
-        const fmt = MuecaPrecios.formatear;
+        const envioCotizado = !!(env && env.costo > 0);
+        const total = subtotalPiezas + (envioCotizado ? env.costo : 0);
+        const textoTotal = !listo ? 'Calculando…' : (subtotalPiezas > 0 ? money(total) : 'A cotizar');
+        const etiquetaTotal = !env ? 'Precio estimado de las piezas' : (envioCotizado ? 'Total estimado' : 'Total estimado (envío a cotizar)');
 
-        despieceGlobalTexto = `${desglose}\n\nPRECIO ESTIMADO DE LA BIBLIOTECA: ${fmt(precioTotalCalculado)}`;
+        // ---- Texto plano para el mail ----
+        let txt = 'PIEZAS DE LA BIBLIOTECA:';
+        piezas.forEach(p => {
+            txt += `\n- ${p.nombre} (${p.detalle}): ${p.qty} x ${p.unit > 0 ? money(p.unit) : 'a cotizar'}${p.unit > 0 ? ' = ' + money(p.subtotal) : ''}`;
+        });
+        txt += `\n\nPRECIO ESTIMADO DE LAS PIEZAS: ${subtotalPiezas > 0 ? money(subtotalPiezas) : 'a cotizar'}`;
+        if (hayPendientes) txt += '\n(Hay piezas sin precio cargado: se cotizan por mail.)';
+        despieceGlobalTexto = txt;
 
-        const lineaEnvio = env ? `<div class="summary-line"><span>Envío · ${env.label}</span><strong>${envioCotizado ? fmt(env.costo) : 'A cotizar'}</strong></div>` : '';
-        const etiquetaTotal = env && !envioCotizado && precioTotalCalculado > 0 ? 'Total estimado (sin envío)' : 'Precio final estimado';
-        const html = `
+        // ---- HTML del resumen ----
+        const filas = piezas.map(p => `
+            <div class="pieza-row">
+                <div class="pieza-info"><span class="pieza-nombre">${p.nombre}</span><span class="pieza-det">${p.detalle}${p.unit > 0 ? ' · ' + money(p.unit) + ' c/u' : ''}</span></div>
+                <span class="pieza-qty">${p.qty} ×</span>
+                <span class="pieza-sub ${p.unit > 0 ? '' : 'sin-precio'}">${p.unit > 0 ? money(p.subtotal) : 'A cotizar'}</span>
+            </div>`).join('');
+
+        const avisoDev = (ES_DESARROLLO && MuecaPrecios.origen() === 'respaldo')
+            ? '<p class="aviso-dev">⚠ Solo visible en tu computadora: no se encontró precios.csv, se usan los precios de respaldo.</p>' : '';
+
+        const resumenHTML = (final) => `
+            ${final ? '<div class="resumen-titulo">Resumen de tu pedido</div>' : ''}
             <div class="summary-line"><span>Medidas</span><strong>${medidasTexto}</strong></div>
             <div class="summary-line"><span>Terminación</span><strong>${terminacionBiblioteca === 'Negro' ? 'Negro Mate' : terminacionBiblioteca}</strong></div>
-            ${lineaEnvio}
-            <details ${despieceAbierto ? 'open' : ''} ontoggle="despieceAbierto = this.open">
-                <summary>Ver despiece técnico</summary>
-                <div class="summary-desglose-text">${desglose}</div>
-            </details>
-            <div class="summary-highlight-price"><span>${etiquetaTotal}</span><div>${fmt(total)}</div></div>
-            <p class="summary-note">Precio estimado: la cotización final te la confirmamos por mail.</p>`;
-        $('resumen').innerHTML = html;
-        $('resumen-final').innerHTML = html;
+            ${final
+                ? `<div class="piezas-titulo">Piezas de tu biblioteca</div><div class="piezas">${filas}</div>`
+                : `<details ${despieceAbierto ? 'open' : ''} ontoggle="despieceAbierto = this.open"><summary>Ver piezas y precios</summary><div class="piezas" style="margin-top:8px">${filas}</div></details>`}
+            ${env ? `<div class="summary-line"><span>Subtotal piezas</span><strong>${listo ? money(subtotalPiezas) : '…'}</strong></div>
+            <div class="summary-line"><span>Envío · ${env.label}</span><strong>${envioCotizado ? money(env.costo) : 'A cotizar'}</strong></div>` : ''}
+            <div class="summary-highlight-price"><span>${etiquetaTotal}</span><div>${textoTotal}</div></div>
+            ${hayPendientes && listo ? '<p class="summary-note">Algunas piezas no tienen precio cargado: te las cotizamos por mail.</p>' : ''}
+            <p class="summary-note">Precio estimado: la cotización final te la confirmamos por mail.</p>
+            ${avisoDev}`;
+
+        $('resumen').innerHTML = resumenHTML(false);
+        $('resumen-final').innerHTML = resumenHTML(true);
     }
 
     /* =====================================================================
